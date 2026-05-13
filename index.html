@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>NJ PRINTING - Undangan Digital Premium</title>
+
+  <meta
+    name="description"
+    content="Undangan Digital Website Premium dengan nuansa elegan hitam gold."
+  />
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css"
+  />
+
+  <style>
+
+    @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Space+Grotesk:wght@300..700&display=swap");
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Space Grotesk",sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#050505;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    ::-webkit-scrollbar{
+      width:8px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:linear-gradient(to bottom,#c6a54b,#f7e7a1);
+      border-radius:20px;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      z-index:-1;
+
+      background:
+      radial-gradient(circle at top left, rgba(212,175,55,.12), transparent 25%),
+      radial-gradient(circle at bottom right, rgba(247,231,161,.08), transparent 25%);
+    }
+
+    .navbar{
+      background:rgba(0,0,0,.65);
+      backdrop-filter:blur(20px);
+      border-bottom:1px solid rgba(212,175,55,.1);
+    }
+
+    .glass{
+      background:rgba(255,255,255,.03);
+      backdrop-filter:blur(18px);
+      border:1px solid rgba(212,175,55,.12);
+    }
+
+    .gold-text{
+      background:linear-gradient(to right,#c6a54b,#fff1b0);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero-title{
+      font-family:"Cinzel",serif;
+      font-size:clamp(3rem,8vw,7rem);
+      line-height:1.1;
+      font-weight:900;
+    }
+
+    .section-title{
+      font-family:"Cinzel",serif;
+    }
+
+    .nav-link{
+      position:relative;
+      color:#d4d4d4;
+      text-decoration:none;
+      transition:.4s;
+    }
+
+    .nav-link::before{
+      content:'';
+      position:absolute;
+      bottom:-8px;
+      left:0;
+      width:0%;
+      height:2px;
+      border-radius:20px;
+      background:linear-gradient(to right,#c6a54b,#fff1b0);
+      transition:.5s;
+    }
+
+    .nav-link:hover{
+      color:white;
+    }
+
+    .nav-link:hover::before{
+      width:100%;
+    }
+
+    .btn-gold{
+      position:relative;
+      overflow:hidden;
+
+      background:
+      linear-gradient(
+      135deg,
+      #7a5b14,
+      #c6a54b,
+      #f7e7a1
+      );
+
+      color:black;
+      font-weight:700;
+      transition:.5s;
+      box-shadow:0 10px 40px rgba(212,175,55,.2);
+    }
+
+    .btn-gold::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:-120%;
+      width:100%;
+      height:100%;
+      background:rgba(255,255,255,.35);
+      transform:skewX(-25deg);
+    }
+
+    .btn-gold:hover::before{
+      left:120%;
+      transition:1s;
+    }
+
+    .btn-gold:hover{
+      transform:translateY(-4px);
+      box-shadow:0 20px 60px rgba(212,175,55,.35);
+    }
+
+    .hero-bg{
+      background:
+      radial-gradient(circle at top left, rgba(212,175,55,.15), transparent 30%),
+      radial-gradient(circle at bottom right, rgba(247,231,161,.08), transparent 30%);
+    }
+
+    .feature-card{
+      transition:.5s;
+    }
+
+    .feature-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 20px 60px rgba(212,175,55,.15);
+      border-color:rgba(247,231,161,.25);
+    }
+
+    .icon-gold{
+      width:70px;
+      height:70px;
+      border-radius:22px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      background:
+      linear-gradient(
+      135deg,
+      #7a5b14,
+      #c6a54b,
+      #f7e7a1
+      );
+
+      color:black;
+      font-size:28px;
+    }
+
+    .theme-card{
+      transition:.5s;
+    }
+
+    .theme-card img{
+      transition:1s;
+    }
+
+    .theme-card:hover img{
+      transform:scale(1.08);
+    }
+
+    .theme-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 20px 60px rgba(212,175,55,.15);
+    }
+
+    .category-btn{
+      background:#111;
+      border:1px solid rgba(212,175,55,.15);
+      color:#ddd;
+      transition:.4s;
+    }
+
+    .category-btn:hover{
+      border-color:#d4af37;
+      color:white;
+    }
+
+    .active-category{
+      background:
+      linear-gradient(
+      135deg,
+      #7a5b14,
+      #c6a54b,
+      #f7e7a1
+      ) !important;
+
+      color:black !important;
+      font-weight:700;
+    }
+
+    details{
+      transition:.4s;
+    }
+
+    details:hover{
+      border-color:rgba(247,231,161,.25);
+    }
+
+    .fade-up{
+      animation:fadeUp 1s ease forwards;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50">
+
+    <nav class="navbar">
+
+      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+
+        <div class="flex items-center gap-3">
+
+          <img
+            src="logo.png"
+            class="w-12 h-12 rounded-full object-cover"
+          />
+
+          <div>
+
+            <h1 class="font-bold text-xl gold-text">
+              NJ PRINTING
+            </h1>
+
+            <p class="text-xs text-zinc-500">
+              KATALOG DIGITAL INVITATION
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="hidden lg:flex items-center gap-10 text-sm">
+
+          <a href="#home" class="nav-link">
+            Home
+          </a>
+
+          <a href="#katalog" class="nav-link">
+            Tema
+          </a>
+
+          <a href="#video" class="nav-link">
+            Video
+          </a>
+
+          <a href="#chat" class="nav-link">
+            Chat
+          </a>
+
+        </div>
+
+        <a
+          href="https://wa.me/6287851484392"
+          target="_blank"
+          class="btn-gold px-7 py-3 rounded-full"
+        >
+          Chat Admin
+        </a>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+  <!-- HERO -->
+  <section
+    id="home"
+    class="hero-bg min-h-screen flex items-center justify-center text-center px-6"
+  >
+
+    <div class="max-w-6xl fade-up">
+
+      <div class="inline-flex items-center gap-3 glass px-6 py-3 rounded-full mb-8">
+
+        ✨
+
+        <span>
+          KATALOG DIGITAL INVITATION
+        </span>
+
+      </div>
+
+      <h1 class="hero-title mb-8">
+
+        Undangan Digital
+        <span class="gold-text">
+          Website Kekinian
+        </span>
+
+      </h1>
+
+      <p class="text-zinc-300 text-lg md:text-2xl leading-relaxed max-w-4xl mx-auto mb-12">
+
+        Merencanakan pernikahan, ulang tahun, syukuran, dan acara lainnya bisa menjadi pengalaman yang menyenangkan sekaligus menegangkan.
+        Solusinya yaitu menggunakan undangan digital berbentuk website yang memberikan berbagai manfaat.
+
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+
+        <a
+          href="#katalog"
+          class="btn-gold px-10 py-5 rounded-full text-lg"
+        >
+          Lihat Tema
+        </a>
+
+
+        <a
+          href="https://wa.me/6287851484392"
+          target="_blank"
+          class="glass hover:border-yellow-500 transition px-10 py-5 rounded-full text-lg"
+        >
+          Konsultasi Gratis
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- KEUNGGULAN -->
+  <section class="py-24">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center mb-20">
+
+        <h2 class="section-title text-5xl font-black mb-5">
+
+          Kenapa Harus Menggunakan
+          <span class="gold-text">
+            Undangan Digital?
+          </span>
+
+        </h2>
+        
+       </p>
+       
+        <p class="text-zinc-400 text-lg max-w-3xl mx-auto">
+
+          Solusi modern yang praktis, elegan, dan hemat untuk semua jenis acara spesialmu.
+
+        </p>
+
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div class="glass feature-card p-8 rounded-3xl">
+
+          <div class="icon-gold mb-6">
+            💰
+          </div>
+
+          <h3 class="text-2xl font-bold mb-4">
+            Hemat Biaya
+          </h3>
+
+          <p class="text-zinc-400 leading-relaxed">
+            Hemat biaya, waktu, dan tenaga tanpa perlu cetak undangan fisik.
+          </p>
+
+        </div>
+
+        <div class="glass feature-card p-8 rounded-3xl">
+
+          <div class="icon-gold mb-6">
+            ⚡
+          </div>
+
+          <h3 class="text-2xl font-bold mb-4">
+            Praktis & Efisien
+          </h3>
+
+          <p class="text-zinc-400 leading-relaxed">
+            Bisa langsung dibagikan lewat WhatsApp dan media sosial.
+          </p>
+
+        </div>
+
+        <div class="glass feature-card p-8 rounded-3xl">
+
+          <div class="icon-gold mb-6">
+            🌎
+          </div>
+
+          <h3 class="text-2xl font-bold mb-4">
+            Akses Dimana Saja
+          </h3>
+
+          <p class="text-zinc-400 leading-relaxed">
+            Bisa diakses kapan saja dan dimana saja.
+          </p>
+
+        </div>
+
+        <div class="glass feature-card p-8 rounded-3xl">
+
+          <div class="icon-gold mb-6">
+            🍃
+          </div>
+
+          <h3 class="text-2xl font-bold mb-4">
+            Ramah Lingkungan
+          </h3>
+
+          <p class="text-zinc-400 leading-relaxed">
+            Tanpa sampah kertas dan lebih eco friendly.
+          </p>
+
+        </div>
+
+        <div class="glass feature-card p-8 rounded-3xl">
+
+          <div class="icon-gold mb-6">
+            🎨
+          </div>
+
+          <h3 class="text-2xl font-bold mb-4">
+            Beragam Pilihan Tema
+          </h3>
+
+          <p class="text-zinc-400 leading-relaxed">
+            Bisa custom background, warna tulisan, dan tema favoritmu.
+          </p>
+
+        </div>
+
+        <div class="glass feature-card p-8 rounded-3xl">
+
+          <div class="icon-gold mb-6">
+            ✨
+          </div>
+
+          <h3 class="text-2xl font-bold mb-4">
+            Fitur Melimpah
+          </h3>
+
+          <p class="text-zinc-400 leading-relaxed">
+            RSVP, galeri, maps, musik, countdown, dan fitur premium lainnya.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FITUR -->
+  <section class="py-24 bg-black/30">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center mb-20">
+
+        <h2 class="section-title text-5xl font-black mb-5">
+          Fitur Lengkap
+        </h2>
+
+        <p class="text-zinc-400 text-lg">
+          Undangan Digital Dengan Fitur yang Lengkap hanya disini
+        </p>
+
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+        <div class="glass p-6 rounded-3xl">✔ Custom Nama Tamu</div>
+        <div class="glass p-6 rounded-3xl">✔ Custom Music Latar</div>
+        <div class="glass p-6 rounded-3xl">✔ RSVP & Ucapan</div>
+        <div class="glass p-6 rounded-3xl">✔ Amplop Digital</div>
+        <div class="glass p-6 rounded-3xl">✔ Count Down Timer</div>
+        <div class="glass p-6 rounded-3xl">✔ Galeri Foto & Video</div>
+        <div class="glass p-6 rounded-3xl">✔ Integrasi Google Maps</div>
+        <div class="glass p-6 rounded-3xl">✔ Info Live Streaming</div>
+        <div class="glass p-6 rounded-3xl">✔ QR Code Checkin Acara</div>
+        <div class="glass p-6 rounded-3xl">✔ Layar Sapa Real Time</div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- KATALOG -->
+  <section id="katalog" class="py-24">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center mb-16">
+
+        <h2 class="section-title text-5xl font-black mb-5">
+
+          Katalog
+          <span class="gold-text">
+            Tema
+          </span>
+
+        </h2>
+
+        <p class="text-zinc-400 text-lg">
+          Pilih tema undangan favoritmu
+        </p>
+
+      </div>
+
+      <!-- CATEGORY -->
+      <div
+        id="categories"
+        class="flex flex-wrap items-center justify-center gap-3 mb-12"
+      ></div>
+
+      <!-- THEMES -->
+      <div
+        id="themes"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7"
+      ></div>
+
+      <!-- BUTTON -->
+      <div class="text-center mt-14">
+
+        <button
+          id="loadMore"
+          class="btn-gold px-8 py-4 rounded-full"
+        >
+          Load More
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CARA PESAN -->
+  <section class="py-24 bg-black/30">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center mb-20">
+
+        <h2 class="section-title text-5xl font-black mb-5">
+
+          Cara Pesan
+          <span class="gold-text">
+            Undangan Digital
+          </span>
+
+        </h2>
+
+        <p class="text-zinc-400 text-lg">
+          Proses order sangat mudah hanya tiga langkah sederhana
+        </p>
+
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="glass p-10 rounded-3xl text-center">
+
+          <div class="icon-gold mx-auto mb-7">
+            1
+          </div>
+
+          <h3 class="text-2xl font-bold mb-5">
+            Pilih Tema Undangan
+          </h3>
+
+          <p class="text-zinc-400 leading-relaxed">
+            Pilih salah satu template terbaik dari ratusan tema kreatif.
+          </p>
+
+        </div>
+
+        <div class="glass p-10 rounded-3xl text-center">
+
+          <div class="icon-gold mx-auto mb-7">
+            2
+          </div>
+
+          <h3 class="text-2xl font-bold mb-5">
+            Chat Admin
+          </h3>
+
+          <p class="text-zinc-400 leading-relaxed">
+            Konsultasikan tema dan detail acara kamu bersama admin.
+          </p>
+
+        </div>
+
+        <div class="glass p-10 rounded-3xl text-center">
+
+          <div class="icon-gold mx-auto mb-7">
+            3
+          </div>
+
+          <h3 class="text-2xl font-bold mb-5">
+            Lakukan Pembayaran
+          </h3>
+
+          <p class="text-zinc-400 leading-relaxed">
+            Pesanan diproses hingga selesai dan siap dibagikan.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-24">
+
+    <div class="max-w-4xl mx-auto px-6">
+
+      <div class="text-center mb-14">
+
+        <h2 class="section-title text-5xl font-black">
+
+          Frequently Asked
+          <span class="gold-text">
+            Questions
+          </span>
+
+        </h2>
+
+      </div>
+
+      <div class="space-y-5">
+
+        <details class="glass p-6 rounded-2xl">
+
+          <summary class="cursor-pointer font-bold">
+            Apakah bisa revisi?
+          </summary>
+
+          <p class="text-zinc-400 mt-4">
+            Bisa revisi sampai fix.
+          </p>
+
+        </details>
+
+        <details class="glass p-6 rounded-2xl">
+
+          <summary class="cursor-pointer font-bold">
+            Berapa lama pengerjaan?
+          </summary>
+
+          <p class="text-zinc-400 mt-4">
+            Sekitar 1 jam kerja.
+          </p>
+
+        </details>
+
+        <details class="glass p-6 rounded-2xl">
+
+          <summary class="cursor-pointer font-bold">
+            Apakah bisa custom tema?
+          </summary>
+
+          <p class="text-zinc-400 mt-4">
+            Bisa request custom sesuai keinginan.
+          </p>
+
+        </details>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-14 border-t border-yellow-500/10 text-center">
+
+    <h2 class="text-3xl font-bold gold-text mb-4">
+      NJ PRINTING
+    </h2>
+
+    <p class="text-zinc-500 mb-3">
+      2026@njprinting-digitalinvitationwebsite
+    </p>
+
+    <div class="text-zinc-600 text-sm space-y-2">
+
+      <p>
+        ✅ Untuk tampilan terbaik gunakan Chrome & Safari
+      </p>
+
+      <p>
+        ✅ Desain tema tidak mendukung dark mode
+      </p>
+
+      <p>
+        ✅ Mohon perhatikan kembali perbedaan fitur dalam paket
+      </p>
+
+    </div>
+
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+
+    const baseUrl = "https://zp.webinvit.id";
+    const phoneNumber = "6287851484392";
+
+    const categoryUrl =
+    baseUrl + "/seller/api/v1/categories";
+
+    let nextPageUrl =
+    baseUrl + "/seller/api/v1/products/websites?limit=12";
+
+    let currentCategoryId = null;
+
+    async function loadThemes(reset = false){
+
+      const container =
+      document.getElementById("themes");
+
+      const btn =
+      document.getElementById("loadMore");
+
+      btn.innerText = "Loading...";
+
+      if(reset){
+
+        container.innerHTML = "";
+
+        nextPageUrl =
+        `${baseUrl}/seller/api/v1/products/websites?limit=12`;
+
+        if(currentCategoryId){
+          nextPageUrl += `&categoryId=${currentCategoryId}`;
+        }
+
+      }
+
+      if(!nextPageUrl){
+
+        btn.style.display = "none";
+        return;
+
+      }
+
+      try{
+
+        const response =
+        await fetch(nextPageUrl);
+
+        const result =
+        await response.json();
+
+        const themes =
+        result.data.data || [];
+
+        nextPageUrl =
+        result.data.next_page_url || null;
+
+        if(nextPageUrl){
+
+          nextPageUrl =
+          nextPageUrl.replace("http:","https:");
+
+        }
+
+        themes.forEach(theme => {
+
+          const card =
+          document.createElement("div");
+
+          card.className =
+          "theme-card glass rounded-3xl overflow-hidden";
+
+          card.innerHTML = `
+          
+            <div class="overflow-hidden">
+
+              <img
+                src="${theme.featured_image}"
+                class="w-full aspect-[3/4] object-cover"
+              />
+
+            </div>
+
+            <div class="p-5">
+
+              <h3 class="text-xl font-bold mb-5">
+                ${theme.name}
+              </h3>
+
+              <div class="grid grid-cols-2 gap-3">
+
+                <a
+                  href="${baseUrl}/preview/${theme.slug}"
+                  target="_blank"
+                  class="h-12 rounded-xl bg-zinc-900 hover:bg-zinc-800 transition flex items-center justify-center font-semibold"
+                >
+                  Preview
+                </a>
+
+                <a
+                  href="https://wa.me/${phoneNumber}?text=Halo Kak Saya mau pesan tema ${theme.name}"
+                  target="_blank"
+                  class="h-12 rounded-xl btn-gold flex items-center justify-center font-semibold"
+                >
+                  Pesan
+                </a>
+
+              </div>
+
+            </div>
+
+          `;
+
+          container.appendChild(card);
+
+        });
+
+        if(!nextPageUrl){
+
+          btn.style.display = "none";
+
+        }
+
+      }catch(error){
+
+        console.log(error);
+
+      }
+
+      btn.innerText = "Load More";
+
+    }
+
+    document
+      .getElementById("loadMore")
+      .addEventListener("click", () => loadThemes());
+
+    async function loadCategories(){
+
+      const container =
+      document.getElementById("categories");
+
+      try{
+
+        const response =
+        await fetch(categoryUrl);
+
+        const result =
+        await response.json();
+
+        const categories =
+        result.data || [];
+
+        // BUTTON ALL
+        const allBtn =
+        document.createElement("button");
+
+        allBtn.innerText = "Semua";
+
+        allBtn.className =
+        "category-btn active-category px-5 py-3 rounded-full";
+
+        allBtn.onclick = () => {
+
+          currentCategoryId = null;
+
+          document
+          .querySelectorAll(".category-btn")
+          .forEach(btn =>
+          btn.classList.remove("active-category"));
+
+          allBtn.classList.add("active-category");
+
+          loadThemes(true);
+
+        };
+
+        container.appendChild(allBtn);
+
+        categories.forEach(category => {
+
+          const button =
+          document.createElement("button");
+
+          button.innerText =
+          category.name;
+
+          button.className =
+          "category-btn px-5 py-3 rounded-full";
+
+          button.onclick = () => {
+
+            currentCategoryId =
+            category.id;
+
+            document
+            .querySelectorAll(".category-btn")
+            .forEach(btn =>
+            btn.classList.remove("active-category"));
+
+            button.classList.add("active-category");
+
+            loadThemes(true);
+
+          };
+
+          container.appendChild(button);
+
+        });
+
+      }catch(error){
+
+        console.log(error);
+
+      }
+
+    }
+
+    loadCategories();
+    loadThemes();
+
+  </script>
+
+</body>
+</html>
